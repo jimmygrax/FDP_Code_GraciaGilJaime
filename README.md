@@ -1,162 +1,148 @@
 # FDP_Code_GraciaGilJaime
 
-**Trabajo de Fin de Grado — Jaime Gracia Gil**  
-Plataforma de Crowdfunding Descentralizada sobre Ethereum con contratos inteligentes en Solidity y frontend en Next.js.
+**Final Degree Project — Jaime Gracia Gil**
+Decentralized Crowdfunding Platform built on Ethereum using Solidity smart contracts and a Next.js frontend.
 
 ---
 
-## 📁 Estructura del Proyecto
+## Project Structure
 
 ```
 TFG FINAL/
-├── contracts/                  # Contratos inteligentes en Solidity
-│   ├── CrowdfundingFactory.sol # Factory para crear campañas
-│   └── CrowdfundingEscrow.sol  # Lógica de escrow por campaña
+├── contracts/
+│   ├── CrowdfundingFactory.sol   # Factory contract to create campaigns
+│   └── CrowdfundingEscrow.sol    # Escrow logic for each campaign
 ├── scripts/
-│   └── deploy.js               # Script de despliegue con Hardhat
-├── frontend/                   # Aplicación Next.js (interfaz web)
-│   ├── app/                    # Páginas y componentes
-│   ├── utils/                  # Conexión con contratos y Firebase
+│   └── deploy.js                 # Hardhat deployment script
+├── frontend/                     # Next.js web application
+│   ├── app/                      # Pages and components
+│   ├── utils/                    # Contract and Firebase helpers
 │   └── package.json
-├── hardhat.config.js           # Configuración de Hardhat y redes
-├── package.json                # Dependencias del proyecto Hardhat
-└── .env                        # Variables de entorno (NO incluido en el repo)
+├── hardhat.config.js             # Hardhat and network configuration
+├── package.json                  # Root dependencies (Hardhat)
+└── .env                          # Environment variables (not included in repo)
 ```
 
 ---
 
-## ⚙️ Requisitos Previos
+## Prerequisites
 
-Asegúrate de tener instalado lo siguiente antes de empezar:
+Make sure the following are installed before starting:
 
-- **Node.js** v18 o superior → [https://nodejs.org](https://nodejs.org)
-- **npm** (incluido con Node.js)
-- **MetaMask** instalado en el navegador → [https://metamask.io](https://metamask.io)
-- **Git** (opcional, para clonar el repositorio)
+- Node.js v18 or higher: https://nodejs.org
+- npm (included with Node.js)
+- MetaMask browser extension: https://metamask.io
+- Git (optional, to clone the repository)
 
 ---
 
-## 🚀 Instalación y Puesta en Marcha
+## Installation
 
-### 1. Clonar o descomprimir el proyecto
+### 1. Clone or extract the project
 
-Si tienes el ZIP, descomprímelo en la carpeta que prefieras.  
-Si quieres clonar desde GitHub:
+If you have the ZIP file, extract it to your preferred location.
+To clone from GitHub:
 
 ```bash
 git clone https://github.com/jimmygrax/FDP_Code_GraciaGilJaime.git
 cd FDP_Code_GraciaGilJaime
 ```
 
----
+### 2. Install root dependencies (Hardhat)
 
-### 2. Instalar dependencias de Hardhat (raíz del proyecto)
-
-Desde la **carpeta raíz** del proyecto (donde está `hardhat.config.js`):
+Run this from the **root folder** of the project, where `hardhat.config.js` is located:
 
 ```bash
 npm install
 ```
 
-Esto instalará Hardhat y todas sus herramientas (`@nomicfoundation/hardhat-toolbox`, etc.) en la carpeta `node_modules/` de la raíz.
+This installs Hardhat and its toolchain into the root `node_modules/` folder.
 
----
-
-### 3. Instalar dependencias del Frontend
+### 3. Install frontend dependencies
 
 ```bash
 cd frontend
 npm install
 ```
 
-Esto instalará Next.js, ethers.js, Firebase y el resto de librerías del frontend.
+This installs Next.js, ethers.js, Firebase, and all other frontend libraries.
 
----
+### 4. Configure environment variables
 
-### 4. Configurar las variables de entorno
+Create a `.env` file in the **root of the project** with the following content:
 
-En la **raíz del proyecto**, crea un archivo `.env` con el siguiente contenido:
-
-```env
-# Clave privada de tu wallet (sin el prefijo 0x)
-PRIVATE_KEY=tu_clave_privada_aqui
-
-# URL RPC de Sepolia (puedes obtenerla gratis en https://alchemy.com o https://infura.io)
-SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/tu_api_key
-
-# API Key de Etherscan para verificar contratos (opcional)
-ETHERSCAN_API_KEY=tu_etherscan_api_key
+```
+PRIVATE_KEY=your_wallet_private_key_here
+SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/your_api_key
+ETHERSCAN_API_KEY=your_etherscan_api_key
 ```
 
-> ⚠️ **NUNCA compartas tu clave privada ni subas el `.env` a GitHub.**
+You can get a free RPC URL from https://alchemy.com or https://infura.io.
+The Etherscan API key is optional and only needed for contract verification.
+
+Do not share your private key or commit the `.env` file to any repository.
 
 ---
 
-## 🔨 Uso con Hardhat (Red Local)
+## Running the Project Locally
 
-### Compilar los contratos
+### Step 1 — Compile the contracts
+
+From the root folder:
 
 ```bash
 npx hardhat compile
 ```
 
-Genera los archivos ABI y bytecode en la carpeta `artifacts/`.
+This generates the ABI and bytecode files inside the `artifacts/` folder.
 
----
-
-### Iniciar la red local de Hardhat
+### Step 2 — Start the local Hardhat network
 
 ```bash
 npx hardhat node
 ```
 
-Esto levanta una blockchain local en `http://127.0.0.1:8545` con **20 cuentas de prueba** precargadas con ETH. Deja esta terminal abierta.
+This starts a local blockchain at `http://127.0.0.1:8545` with 20 pre-funded test accounts. Keep this terminal open.
 
----
+### Step 3 — Deploy the contracts
 
-### Desplegar los contratos en local
-
-Abre **otra terminal** en la raíz del proyecto y ejecuta:
+Open a second terminal in the root folder and run:
 
 ```bash
 npx hardhat run scripts/deploy.js --network hardhat
 ```
 
-Anota la dirección del contrato `CrowdfundingFactory` que aparece en consola, la necesitarás en el frontend.
+Copy the `CrowdfundingFactory` contract address printed in the console. You will need it in the frontend configuration.
 
----
+### Step 4 — Configure MetaMask
 
-### Configurar MetaMask para la red local
+1. Open MetaMask and go to Add Network manually.
+2. Enter the following details:
+   - Network name: Hardhat Local
+   - RPC URL: http://127.0.0.1:8545
+   - Chain ID: 1337
+   - Currency symbol: ETH
+3. Import one of the test accounts shown by `npx hardhat node` using its private key.
 
-1. Abre MetaMask → **Añadir red manualmente**
-2. Usa estos datos:
-   - **Nombre**: Hardhat Local
-   - **URL RPC**: `http://127.0.0.1:8545`
-   - **Chain ID**: `1337`
-   - **Símbolo**: ETH
-3. Importa una de las cuentas de prueba usando su clave privada (las muestra `npx hardhat node` al arrancar)
+### Step 5 — Run the frontend
 
----
-
-## 🌐 Ejecutar el Frontend
-
-Desde la carpeta `frontend/`:
+From the `frontend/` folder:
 
 ```bash
 npm run dev
 ```
 
-La aplicación estará disponible en: **http://localhost:3000**
+The application will be available at http://localhost:3000.
 
 ---
 
-## 🧪 Despliegue en Testnet Sepolia (Opcional)
+## Deploying to Sepolia Testnet (Optional)
 
-Si quieres probar en la red pública de pruebas Sepolia:
+To deploy on the public Sepolia test network:
 
-1. Asegúrate de tener el `.env` configurado con `PRIVATE_KEY` y `SEPOLIA_RPC_URL`
-2. Consigue ETH de prueba en: [https://sepoliafaucet.com](https://sepoliafaucet.com)
-3. Despliega con:
+1. Make sure `PRIVATE_KEY` and `SEPOLIA_RPC_URL` are set in `.env`.
+2. Get test ETH from https://sepoliafaucet.com.
+3. Run:
 
 ```bash
 npx hardhat run scripts/deploy.js --network sepolia
@@ -164,53 +150,53 @@ npx hardhat run scripts/deploy.js --network sepolia
 
 ---
 
-## 📦 Contratos Inteligentes
+## Smart Contracts
 
-| Contrato | Descripción |
-|----------|-------------|
-| `CrowdfundingFactory.sol` | Crea y registra nuevas campañas de crowdfunding |
-| `CrowdfundingEscrow.sol` | Gestiona los fondos de cada campaña con lógica de escrow |
+| Contract | Description |
+|---|---|
+| CrowdfundingFactory.sol | Creates and registers new crowdfunding campaigns |
+| CrowdfundingEscrow.sol | Manages funds for each campaign using escrow logic |
 
-- **Compilador Solidity**: `0.8.20`
-- **Framework**: Hardhat `^2.28.6`
+- Solidity version: 0.8.20
+- Framework: Hardhat 2.x
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Tech Stack
 
-| Capa | Tecnología |
-|------|-----------|
+| Layer | Technology |
+|---|---|
 | Smart Contracts | Solidity 0.8.20 |
-| Entorno Blockchain | Hardhat |
-| Frontend | Next.js 14 + React 18 |
-| Conexión Web3 | ethers.js v6 |
-| Autenticación | Firebase |
+| Blockchain Environment | Hardhat |
+| Frontend | Next.js 14, React 18 |
+| Web3 Library | ethers.js v6 |
+| Authentication | Firebase |
 | Wallet | MetaMask |
 | Testnet | Ethereum Sepolia |
 
 ---
 
-## ❓ Solución de Problemas Comunes
+## Common Issues
 
-**`Cannot find module '...'`**  
-→ No has ejecutado `npm install`. Hazlo en la raíz y en `frontend/`.
+**Cannot find module error**
+Run `npm install` in both the root folder and the `frontend/` folder.
 
-**`HardhatError: Cannot connect to network`**  
-→ Asegúrate de que `npx hardhat node` está corriendo en otra terminal.
+**Cannot connect to network**
+Make sure `npx hardhat node` is running in a separate terminal.
 
-**MetaMask no conecta con la red local**  
-→ Verifica que el Chain ID es `1337` y la URL RPC es `http://127.0.0.1:8545`.
+**MetaMask not connecting to local network**
+Verify the Chain ID is 1337 and the RPC URL is http://127.0.0.1:8545.
 
-**`nonce too high` en MetaMask**  
-→ Ve a MetaMask → Configuración → Avanzado → **Limpiar datos de actividad**. Ocurre al reiniciar la red local.
+**Nonce too high error in MetaMask**
+Go to MetaMask > Settings > Advanced > Clear activity data. This happens when the local network is restarted.
 
-**El frontend no encuentra el contrato**  
-→ Actualiza la dirección del contrato en `frontend/utils/contracts.js` con la que obtuviste al desplegar.
+**Frontend cannot find the contract**
+Update the contract address in `frontend/utils/contracts.js` with the address printed during deployment.
 
 ---
 
-## 👤 Autor
+## Author
 
-**Jaime Gracia Gil**  
-Trabajo de Fin de Grado — Universidad Francisco de Vitoria (UFV)  
-Curso 2025-2026
+Jaime Gracia Gil
+Final Degree Project — Universidad Francisco de Vitoria (UFV)
+Academic year 2025-2026
